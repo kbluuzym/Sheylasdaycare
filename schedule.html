@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sheylas Daycare - Schedule</title>
+  <!-- Google Fonts matching Google Sites default geometric sans-serif -->
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-yellow: #ffd43b;
+      --text-dark: #212121;
+      --text-muted: #424242;
+      --nav-active-bg: #212121;
+      --nav-active-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+    }
+
+    /* --- Navigation Header --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .site-title {
+      font-family: 'Questrial', sans-serif;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    nav a:hover {
+      background-color: #f5f5f5;
+    }
+
+    nav a.active {
+      background-color: var(--nav-active-bg);
+      color: var(--nav-active-text);
+      font-weight: 700;
+    }
+
+    .search-icon {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      stroke: var(--text-dark);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* --- Main Content Container --- */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* --- Hero Title & Quick Anchor Links --- */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-header h1 {
+      font-family: 'Questrial', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .anchor-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-size: 1.05rem;
+    }
+
+    .anchor-links a {
+      color: var(--text-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* --- Schedule Section --- */
+    .schedule-section {
+      max-width: 780px;
+      margin: 0 auto 48px auto;
+    }
+
+    .schedule-section h2 {
+      font-family: 'Questrial', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .schedule-subtitle {
+      font-style: italic;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .schedule-intro {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+    }
+
+    .typical-day-label {
+      font-style: italic;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .schedule-list li {
+      font-style: italic;
+      font-size: 1.02rem;
+    }
+
+    .schedule-list strong {
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .schedule-note {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* --- Special Activities & Image Carousel --- */
+    .special-activities {
+      text-align: center;
+      margin: 48px auto 32px auto;
+      max-width: 780px;
+    }
+
+    .special-activities h2 {
+      font-family: 'Questrial', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .special-activities p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .carousel-wrapper {
+      max-width: 540px;
+      margin: 0 auto 48px auto;
+      text-align: center;
+    }
+
+    .carousel-slide {
+      width: 100%;
+      height: 280px;
+      background-color: #e0e0e0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #bdbdbd;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background-color: #616161;
+    }
+
+    /* --- Yellow Feature Banner ("Designed for Inspiration") --- */
+    .inspiration-banner {
+      background-color: var(--bg-yellow);
+      padding: 56px 32px;
+    }
+
+    .inspiration-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .inspiration-text h3 {
+      font-family: 'Questrial', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .inspiration-text p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .inspiration-photo {
+      width: 100%;
+      height: 290px;
+      background-color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .inspiration-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background-color: var(--bg-yellow);
+      padding: 28px 24px 36px 24px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer span {
+      margin: 0 8px;
+    }
+
+    footer a {
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Responsive Adjustments --- */
+    @media (max-width: 850px) {
+      .inspiration-grid {
+        grid-template-columns: 1fr;
+      }
+      .inspiration-photo {
+        height: 240px;
+      }
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <a href="#" class="site-title">Sheylas Daycare</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#schedule" class="active">Schedule</a>
+      <a href="#contact">Contact &amp; Enrollment</a>
+      <svg class="search-icon" viewBox="0 0 24 24" aria-label="Search">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+    </nav>
+  </header>
+
+  <!-- Main White Content Area -->
+  <main class="container">
+    <div class="hero-header">
+      <h1>A Day at Sheylas Daycare</h1>
+      <div class="anchor-links">
+        <a href="#schedule">Schedule</a>
+        <a href="#special-activities">🎉 Special Activities 🎉</a>
+      </div>
+    </div>
+
+    <!-- Schedule Details -->
+    <section id="schedule" class="schedule-section">
+      <h2>Schedule</h2>
+      <p class="schedule-subtitle">Learning, Play, Meals &amp; Rest</p>
+      <p class="schedule-intro">
+        Each day follows a routine designed to give children consistency while still allowing room for play and exploration.
+      </p>
+      <p class="typical-day-label">A typical day may include:</p>
+
+      <ul class="schedule-list">
+        <li><strong>🌞 Morning Arrival</strong> Children settle in and begin their day.</li>
+        <li><strong>📖 Story &amp; Learning Activities</strong> Books, songs, language activities, and group learning.</li>
+        <li><strong>📚 Learning Time</strong> Letters, numbers, shapes, colors, vocabulary, writing, and age-appropriate educational activities.</li>
+        <li><strong>🎨 Creative Time</strong> Arts, crafts, and hands-on projects.</li>
+        <li><strong>🍎 Mealtime</strong> Nutritious home-cooked food and time together.</li>
+        <li><strong>😴 Rest Time</strong> A calm period for children to relax and recharge.</li>
+        <li><strong>🧸 Free Play</strong> Children explore toys, books, puzzles, and activities.</li>
+      </ul>
+
+      <p class="schedule-note">
+        Daily schedules may vary depending on the children's ages, needs, and activities planned for the day.
+      </p>
+    </section>
+
+    <!-- Special Activities & Carousel -->
+    <section id="special-activities" class="special-activities">
+      <h2>🎉 Special Activities 🎉</h2>
+      <p>Seasonal projects, birthdays, celebrations, and other memorable moments.</p>
+
+      <div class="carousel-wrapper">
+        <div class="carousel-slide">
+          <!-- Replace src with your actual activity photo -->
+          <img id="carousel-img" src="activity-1.jpg" alt="Outdoor sidewalk activity">
+        </div>
+        <div class="carousel-dots" id="carousel-dots">
+          <span class="dot active" onclick="setSlide(0)"></span>
+          <span class="dot" onclick="setSlide(1)"></span>
+          <span class="dot" onclick="setSlide(2)"></span>
+          <span class="dot" onclick="setSlide(3)"></span>
+          <span class="dot" onclick="setSlide(4)"></span>
+          <span class="dot" onclick="setSlide(5)"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Yellow Feature Banner -->
+  <section class="inspiration-banner">
+    <div class="inspiration-grid">
+      <div class="inspiration-text">
+        <h3>Designed for Inspiration:</h3>
+        <p>
+          Martha brings a unique talent for interior design and home decor to the daycare, creating a vibrant, beautiful, and seasonally decorated atmosphere that sparks children's imaginations.
+        </p>
+      </div>
+
+      <div class="inspiration-photo">
+        <!-- Replace src with photo of the daycare playroom table -->
+        <img src="daycare-room-1.jpg" alt="Daycare playroom with round table and colorful foam mats">
+      </div>
+
+      <div class="inspiration-photo">
+        <!-- Replace src with photo of the cubbies and alphabet board -->
+        <img src="daycare-room-2.jpg" alt="Daycare shelving with animal storage bins and magnetic letters">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>[Martha Manon]</span>
+    <span>[<a href="mailto:Perumartha@gmail.com">Perumartha@gmail.com</a>]</span>
+    <span>[<a href="tel:7819131907">(781) 913-1907</a>]</span>
+  </footer>
+
+  <!-- Simple Carousel Script -->
+  <script>
+    const slides = [
+      "activity-1.jpg",
+      "activity-2.jpg",
+      "activity-3.jpg",
+      "activity-4.jpg",
+      "activity-5.jpg",
+      "activity-6.jpg"
+    ];
+
+    function setSlide(index) {
+      const img = document.getElementById("carousel-img");
+      const dots = document.querySelectorAll(".dot");
+      img.src = slides[index];
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+  </script>
+
+</body>
+</html>
