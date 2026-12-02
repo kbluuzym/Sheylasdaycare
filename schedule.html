@@ -16,6 +16,10 @@
       --nav-active-text: #ffffff;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -83,37 +87,60 @@
       stroke-width: 2;
     }
 
+    /* --- Full-Width Hero Banner --- */
+    .page-banner {
+      width: 100%;
+      min-height: 254px;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-image:
+        linear-gradient(rgba(167, 203, 232, 0.72), rgba(167, 203, 232, 0.72)),
+        url("images/classroom-banner.jpg"); /* Update to your classroom image path */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .banner-content {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .page-banner h1 {
+      font-family: 'Questrial', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .banner-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+    }
+
+    .banner-links a {
+      color: var(--text-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .banner-links a:hover {
+      opacity: 0.75;
+    }
+
     /* --- Main Content Container --- */
     .container {
       max-width: 1080px;
       margin: 0 auto;
       padding: 40px 24px;
-    }
-
-    /* --- Hero Title & Quick Anchor Links --- */
-    .hero-header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .hero-header h1 {
-      font-family: 'Questrial', sans-serif;
-      font-size: 2.4rem;
-      font-weight: 400;
-      margin-bottom: 16px;
-    }
-
-    .anchor-links {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      font-size: 1.05rem;
-    }
-
-    .anchor-links a {
-      color: var(--text-dark);
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
 
     /* --- Schedule Section --- */
@@ -325,16 +352,19 @@
     </nav>
   </header>
 
-  <!-- Main White Content Area -->
-  <main class="container">
-    <div class="hero-header">
+  <!-- Full-Width Hero Banner -->
+  <section class="page-banner">
+    <div class="banner-content">
       <h1>A Day at Sheylas Daycare</h1>
-      <div class="anchor-links">
+      <nav class="banner-links" aria-label="Page sections">
         <a href="#schedule">Schedule</a>
         <a href="#special-activities">🎉 Special Activities 🎉</a>
-      </div>
+      </nav>
     </div>
+  </section>
 
+  <!-- Main White Content Area -->
+  <main class="container">
     <!-- Schedule Details -->
     <section id="schedule" class="schedule-section">
       <h2>Schedule</h2>
